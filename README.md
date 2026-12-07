@@ -1,75 +1,69 @@
 # Food Donation
 
-[![Food Donation](https://img.youtube.com/vi/uiFmoIfHRp8/0.jpg)](https://www.youtube.com/watch?v=uiFmoIfHRp8)
+> Connects people and organisations with surplus food to those who need it, to cut food waste.
 
-Food Donation is a web application aimed at connecting individuals and organizations willing to donate excess food with those in need. It provides a platform to reduce food wastage and contribute to the well-being of communities.
+**Status:** Completed (2023, team project) · **Stack:** React, Vite, Node.js, Express, MongoDB
+
+[![Demo video](https://img.youtube.com/vi/uiFmoIfHRp8/0.jpg)](https://www.youtube.com/watch?v=uiFmoIfHRp8)
+
+## About
+
+Donors sign up and list food they can give (type, quantity and expiry). People in need and partner organisations browse what is available. A dashboard shows each user their donations and profile, and an admin view gives an overview of the platform.
 
 ## Features
 
-- User registration and login: Individuals and organizations can create accounts and login to the platform.
-- Donation listings: Users can create listings to donate excess food, specifying details such as food type, quantity, and expiry date.
-- Search and filtering: Users can search for available donations based on location, food type, or other criteria.
-- Donation requests: Users in need can request specific donations or express interest in available listings.
-- Messaging system: Users can communicate and coordinate donation details through an integrated messaging system.
-- Feedback and ratings: Users can provide feedback and ratings to ensure transparency and accountability.
+- Sign up and sign in with JWT-based sessions.
+- Post a food donation; browse all available food.
+- User dashboard with donations and profile, and profile updates.
+- Admin dashboard.
+- Landing page: about us, vision, partners and how to help.
 
-## Technologies Used
+## API
 
-- Frontend: HTML, CSS, JavaScript, React.js
-- Backend: Node.js, Express.js, MongoDB
-- Authentication: JSON Web Tokens (JWT)
-- Communication: Socket.IO
-- Hosting: Heroku (backend), Netlify (frontend)
+| Route | What it does |
+|---|---|
+| `POST /signup`, `POST /signin` | create an account, sign in |
+| `POST /fooddonation` | add a donation |
+| `GET /allfoods` | list available food |
+| `GET /:userId`, `PUT /update` | read and update a user |
+| `GET /admin/dashboard` | admin overview |
 
-## Installation
+## Tech stack
 
-1. Clone the repository: `git clone https://github.com/devprashantt/food-donation.git`
+| Layer | Tools |
+|---|---|
+| Frontend | React, Vite, React Router, SCSS, styled-components |
+| Backend | Node.js, Express, JWT, bcrypt |
+| Database | MongoDB with Mongoose |
 
-2. Frontend Installation:
-- Navigate to the project frontend directory:
-  ```
-  cd food-donation/client
-  ```
-- Install dependencies:
-  ```
-  npm install
-  ```
-- Start the development server:
-  ```
-  npm run dev
-  ```
+## Getting started
 
-3. Backend Installation:
-- Navigate to the project backend directory:
-  ```
-  cd food-donation/server
-  ```
-- Install dependencies:
-  ```
-  npm install
-  ```
-- Start the development server:
-  ```
-  npm start
-  ```
+```bash
+git clone https://github.com/prashant-software-developer/food-donation.git
+cd food-donation
 
-Make sure you have Node.js and npm (Node Package Manager) installed on your machine before running these commands.
+# API (port 3000)
+cd server
+npm install
+cp .env.example .env    # set JWT_SECRET
+npm start
 
-## Usage
+# Web app (port 5173), in a second terminal
+cd ../client
+npm install
+npm run dev
+```
 
-1. Frontend:
-- The frontend application can be accessed at `http://localhost:3000` in your web browser.
-- Follow the provided UI to navigate through the food donation process.
+The API expects a local MongoDB at `127.0.0.1:27017` (set in `server/config/mongo.js`).
 
-2. Backend:
-- The backend server will be running at `http://localhost:3000`.
-- The frontend application will communicate with the backend server for data exchange.
+## Team
 
-## Contributing
-
-Contributions are welcome! If you find any issues or have suggestions, please open an issue or submit a pull request.
+Built by [Abhyuday-Dev](https://github.com/Abhyuday-Dev), [Prashant Kumar Singh](https://github.com/prashant-software-developer) and [Adityatomarr](https://github.com/Adityatomarr).
 
 ## License
 
-This project is licensed under the [MIT License](LICENSE).
+MIT, see [LICENSE](LICENSE).
 
+---
+
+<sub>Built by [Prashant Kumar Singh](https://prashantworks.com) · [GitHub](https://github.com/prashant-software-developer) · [LinkedIn](https://www.linkedin.com/in/prashant-product-engineer)</sub>
